@@ -1,13 +1,13 @@
 # Router definition
 module "router" {
   source  = "hpcugent/opennebula/vsc//modules/router"
-  version = "1.0.0"
+  version = "1.0.1"
   #VM Which we can ssh/rdp to by default
   access_vm = module.vsc-opennebula.router_access
 }
 module "vsc-opennebula" {
   source        = "hpcugent/opennebula/vsc"
-  version       = "1.0.0"
+  version       = "1.0.1"
   vm_name       = "WindowsExample"
   image_name    = "Windows 11"
   rootdisk_size = 100 # Give Windows some more space

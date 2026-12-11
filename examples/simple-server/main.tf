@@ -1,13 +1,13 @@
 # Router definition
 module "router" {
   source  = "hpcugent/opennebula/vsc//modules/router"
-  version = "1.0.0"
+  version = "1.0.1"
   # VM Which we can ssh to by default
   access_vm = module.SimpleVM.router_access
 }
 module "SimpleVM" {
   source        = "hpcugent/opennebula/vsc"
-  version       = "1.0.0"
+  version       = "1.0.1"
   vm_name       = "SimpleExample"
   image_name    = "Rocky Linux 9"
   cpu           = 4

@@ -32,7 +32,7 @@ module "disks" {
   source     = "./modules/disk"
   disk_type  = each.value.image_id == null ? "disk" : "image"
   image_id   = each.value.image_id
-  size       = local.vm_exists ? try(each.value.size * 1024, null) : null
+  size       = local.vm_exists || each.value.image_id == null ? try(each.value.size * 1024, null) : null
   name       = "${local.vm_unique_name}-${each.key}"
   clone      = each.value.clone
   persistent = true
